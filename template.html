@@ -79,6 +79,7 @@ nav.tabs button.on{color:var(--gold2);background:rgba(227,194,122,.1)}nav.tabs b
 .legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;font-size:12px;color:var(--mut);padding:6px 0 2px}
 .legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:6px;vertical-align:middle}
 table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px 6px;border-bottom:1px solid rgba(227,194,122,.1);text-align:right}th{color:var(--mut);font-weight:600}
+.why{margin:0;padding:0 18px 0 0;font-size:13px;line-height:1.8;opacity:.9}.why b{opacity:1}
 </style>
 </head>
 <body>
@@ -131,6 +132,10 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px 6px;b
    <div class="card"><h2>قرارات تمويل البنوك</h2><div id="banks"></div></div>
    <div class="card"><h2>الأسهم السعودية · توزيعات كل ربع</h2><div id="stocks"></div><div class="note">معلومات للمتابعة وليست توصية شراء. تأكد من الفلتر الشرعي قبل أي قرار.</div></div>
    <div class="card"><h2>أخبار السوق</h2><div id="mnews"></div></div>
+   <div class="card"><h2>العملات الرقمية تحت 10 دولار · بينانس</h2><div id="crypto"></div><div class="note">معلومات للمتابعة وليست توصية شراء. العملات الرقمية تقلّبها عالي وممكن تخسر جزء كبير من المبلغ. بينانس غير مرخصة من ساما أو هيئة السوق المالية. تأكد من الحكم الشرعي قبل أي قرار.</div></div>
+   <div class="card"><h2>أخبار الكريبتو</h2><div id="cnews"></div></div>
+   <div class="card"><h2>سوق الذهب · العالمي والسعودي</h2><div id="gold"></div><h3 style="font-size:14px;margin:14px 0 6px">متى الذهب يطلع ومتى ينزل؟</h3><ul class="why"><li><b>الدولار:</b> إذا قوي الدولار ينزل الذهب غالباً، وإذا ضعف يطلع.</li><li><b>الفائدة الأمريكية:</b> رفع الفائدة أو توقعه يضغط على الذهب، وخفضها يدعمه.</li><li><b>التضخم:</b> لما يرتفع التضخم يزيد الطلب على الذهب.</li><li><b>الأزمات والحروب:</b> وقت التوتر يطلع الذهب، ولما تهدأ الأمور يرجع.</li><li><b>البنوك المركزية:</b> شراءها الكبير للذهب يرفعه.</li><li><b>الطلب الموسمي:</b> مواسم الزواج والأعياد تزيد الطلب على المشغولات.</li></ul><div class="note">أسعار الجرام بالريال خام بدون مصنعية، محسوبة من الأونصة × 3.75. في المحل تضاف المصنعية، وعلى المشغولات ضريبة 15%. معلومات للمتابعة وليست توصية.</div></div>
+   <div class="card"><h2>أخبار الذهب</h2><div id="gnews"></div></div>
   </div>
  </section>
 
@@ -271,6 +276,20 @@ function render(){
   D.stocks.forEach((s) => sk.append(item(s.name + ' · ' + s.code, s.sector + ' · ' + s.period + ' · صُرف ' + fmtD(s.paid) + (s.ytd != null ? '\nمجموع 2026: ' + s.ytd.toFixed(2) + ' ريال للسهم' : ''), s.dps.toFixed(2) + ' ر/سهم', 'ok', {href: s.url})));
   const mn = $('#mnews'); mn.replaceChildren();
   D.marketNews.slice().sort((a,b) => b.date.localeCompare(a.date)).forEach((n) => mn.append(item(n.text, fmtD(n.date), null, null, {href: n.url})));
+  const cpx = (p) => p == null ? '—' : '$' + (p < 0.1 ? p.toFixed(4) : p < 1 ? p.toFixed(3) : p.toFixed(2));
+  const cr = $('#crypto'); cr.replaceChildren();
+  (D.crypto || []).forEach((c) => cr.append(item(c.name + (c.code && c.code !== c.name ? ' · ' + c.code : ''), [c.note, c.cap != null ? 'القيمة السوقية ' + c.cap.toFixed(1) + ' مليار $' : '', c.upd ? 'تحديث ' + fmtD(c.upd) : ''].filter(Boolean).join(' · '), cpx(c.price), 'ok', {href: c.url})));
+  const cn = $('#cnews'); cn.replaceChildren();
+  (D.cryptoNews || []).slice().sort((a,b) => b.date.localeCompare(a.date)).forEach((n) => cn.append(item(n.text, fmtD(n.date), null, null, {href: n.url})));
+  const gd = $('#gold'); gd.replaceChildren(); const G = D.gold;
+  const f2 = (n) => n == null ? '—' : n.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  if (G) {
+    gd.append(item('الأونصة عالمياً', [G.chg != null ? (G.chg >= 0 ? '▲ +' : '▼ ') + f2(G.chg) + ' اليوم' : '', G.week ? 'قبل أسبوع ' + f2(G.week) : '', G.year ? 'قبل سنة ' + f2(G.year) : '', G.upd ? 'تحديث ' + fmtD(G.upd) : ''].filter(Boolean).join(' · '), '$' + f2(G.oz), G.chg < 0 ? 'warn' : 'ok', {href: G.url}));
+    [['k24','جرام عيار 24'],['k22','جرام عيار 22'],['k21','جرام عيار 21 · الأكثر بيعاً'],['k18','جرام عيار 18']].forEach(([k, lab]) => { if (G[k] != null) gd.append(item(lab, 'خام بدون مصنعية', f2(G[k]) + ' ريال', 'ok')); });
+    if (G.k21 != null) gd.append(item('جنيه ذهب عيار 21 (8 جرام)', 'خام بدون مصنعية', f2(G.k21 * 8) + ' ريال', 'ok'));
+  }
+  const gn = $('#gnews'); gn.replaceChildren();
+  (D.goldNews || []).slice().sort((a,b) => b.date.localeCompare(a.date)).forEach((n) => gn.append(item(n.text, fmtD(n.date), null, null, {href: n.url})));
   // company
   const co = $('#co'); co.replaceChildren();
   const cRow = (label, value, canCopy) => { const it = el('div','item'); const m = el('div','mn'); m.append(el('div','d',label), el('div','t' + (/^[\d+\s]+$/.test(value) ? ' num' : ''),value)); it.append(m); if (canCopy) { const b = el('button','btn','نسخ'); b.type='button'; b.onclick = () => copy(value, b); it.append(b); } co.append(it); };
@@ -317,8 +336,8 @@ function drawMap(){
     const g = sv('g', {}, labels);
     const r = sv('rect', {rx: 6, fill: o.fill || 'rgba(17,13,22,.92)', stroke: col, 'stroke-opacity': o.so || .6, 'stroke-width': o.sw || 1}, g);
     const tx = sv('text', {x, y, 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: o.color || col, 'font-size': size, 'font-weight': o.weight || 600}, g); tx.textContent = text;
-    let tw = 0; try { tw = tx.getComputedTextLength(); } catch (e) {} if (!tw) tw = String(text).length * size * .58;
-    const w = tw + padX * 2; let bx = x - w / 2; bx = Math.max(3, Math.min(bx, W - w - 3));
+    let tw = 0; try { tw = tx.getComputedTextLength(); } catch (e) {} tw = Math.max(tw * 1.04, String(text).length * size * .5);
+    const w = tw + padX * 2 + 2; let bx = x - w / 2; bx = Math.max(3, Math.min(bx, W - w - 3));
     tx.setAttribute('x', bx + w / 2); r.setAttribute('x', bx); r.setAttribute('y', y - h / 2); r.setAttribute('width', w); r.setAttribute('height', h);
     return g;
   };
@@ -339,6 +358,10 @@ function drawMap(){
      leaves: [{t: 'الربع ' + ['الأول','الثاني','الثالث','الرابع'][vd.q - 1], s: GOLD}, {t: 'حاسبة 15%', s: GREEN}]},
     {t: 'الأسهم', b: D.stocks.length + ' شركات', go: 'reports', s: GOLD,
      leaves: D.stocks.slice(0, 3).map((s) => ({t: s.name.split(' ')[0] + ' ' + s.dps.toFixed(2), s: GREEN}))},
+    {t: 'الذهب', b: D.gold ? '$' + Math.round(D.gold.oz).toLocaleString('en-US') : '—', go: 'reports', s: D.gold && D.gold.chg < 0 ? RED : GOLD,
+     leaves: D.gold ? [{t: 'عيار 21 · ' + Math.round(D.gold.k21) + ' ر', s: GOLD}, {t: 'عيار 24 · ' + Math.round(D.gold.k24) + ' ر', s: GOLD}] : []},
+    {t: 'الكريبتو', b: (D.crypto || []).length + ' عملات', go: 'reports', s: GOLD,
+     leaves: (D.crypto || []).slice(0, 3).map((c) => ({t: c.code + ' $' + (c.price == null ? '—' : c.price < 0.1 ? c.price.toFixed(3) : c.price.toFixed(2)), s: GREEN}))},
     {t: 'تمويل البنوك', b: banks.filter((x) => x.kind === 'قرار').length + ' قرار', go: 'reports', s: GOLD,
      leaves: banks.slice(0, 3).map((x) => ({t: short(x.who) + ' · ' + shortD(x.date), s: GOLD}))},
     {t: 'المؤسسة', b: 'السجل والآيبان', go: 'co', s: GREEN,
@@ -356,7 +379,7 @@ function drawMap(){
       sv('circle', {cx: lx, cy: ly, r: mob ? 3.5 : 4.5, fill: '#ffffff', filter: 'url(#glow)'}, nodes);
       if (!mob) { const lr = R2 + 18; badge(cx + lr * Math.cos(la), cy + lr * Math.sin(la), l.t, l.s, {size: fs - 1}); }
     });
-    if (mob && lv.length) { const lr = R2 + 17; badge(cx + lr * Math.cos(a), cy + lr * Math.sin(a), lv[0].t, lv[0].s, {size: fs - 1}); }
+    if (mob && lv.length && Math.abs(Math.cos(a)) <= 0.8) { const lr = R2 + 17; badge(cx + lr * Math.cos(a), cy + lr * Math.sin(a), lv[0].t, lv[0].s, {size: fs - 1}); }
     const g = sv('g', {class: 'dom'}, nodes);
     sv('circle', {cx: x, cy: y, r: mob ? 14 : 18, fill: 'rgba(227,194,122,.15)', class: 'pulse'}, g);
     sv('circle', {cx: x, cy: y, r: mob ? 8 : 10, fill: '#fff6dc', filter: 'url(#glow)'}, g);
