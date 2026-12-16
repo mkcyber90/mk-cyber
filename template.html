@@ -71,6 +71,13 @@ nav.tabs .i{font-size:21px;line-height:1;filter:grayscale(.6);opacity:.8}
 nav.tabs button.on{color:var(--gold2);background:rgba(227,194,122,.1)}nav.tabs button.on .i{filter:none;opacity:1}
 .toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1d1726;border:1px solid var(--gold);color:var(--gold2);padding:10px 16px;border-radius:12px;font-size:14px;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
+.mapcard{padding:10px;background:radial-gradient(70% 60% at 50% 50%,rgba(227,194,122,.13),rgba(10,8,14,0) 70%),var(--card)}
+#map{width:100%}#map svg{display:block;width:100%;height:auto}
+#map .dom{cursor:pointer}
+@keyframes flow{to{stroke-dashoffset:-24}}.flow{stroke-dasharray:4 8;animation:flow 1.6s linear infinite}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:.9}}.pulse{animation:pulse 3s ease-in-out infinite}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;font-size:12px;color:var(--mut);padding:6px 0 2px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:6px;vertical-align:middle}
 table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px 6px;border-bottom:1px solid rgba(227,194,122,.1);text-align:right}th{color:var(--mut);font-weight:600}
 </style>
 </head>
@@ -96,6 +103,9 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px 6px;b
  </div>
 
  <section class="page on" id="p-home">
+  <div class="card mapcard"><h2>لوحة التشغيل · خريطة النظام</h2><div id="map"></div>
+   <div class="legend"><span><i style="background:#fff"></i>الأقسام</span><span><i style="background:#e3c27a"></i>تفاصيل</span><span><i style="background:#ff5c70"></i>يحتاج انتباه</span><span><i style="background:#7fd8b0"></i>تمام</span></div>
+  </div>
   <div class="card"><h2>الحالة</h2><div class="kpis" id="kpis"></div></div>
   <div class="card"><h2>مواعيد مهمة</h2><div id="deadlines"></div></div>
   <div class="grid">
@@ -286,7 +296,80 @@ function render(){
     const o = el('button','btn', FILES[d.id].type === 'application/pdf' ? 'فتح' : 'تحميل'); o.type='button'; o.onclick = () => FILES[d.id].type === 'application/pdf' ? openFile(d.id) : download(d.id);
     btns.append(s, o); m.append(btns); it.append(m); dc.append(it);
   });
+  drawMap();
 }
+
+
+const SVGNS = 'http://www.w3.org/2000/svg';
+const sv = (tag, attrs, parent) => { const e = document.createElementNS(SVGNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.append(e); return e; };
+function drawMap(){
+  const box = $('#map'); if (!box || !DATA) return; box.replaceChildren();
+  const W = Math.max(box.clientWidth || 360, 300), mob = W < 560, S = mob ? W : Math.min(W, 820);
+  const fs = mob ? 10 : 12, R1 = S * (mob ? 0.25 : 0.23), R2 = S * (mob ? 0.44 : 0.42), H = Math.round(2 * R2 + (mob ? 80 : 90)), cx = W / 2, cy = H / 2;
+  const svg = sv('svg', {viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'خريطة نظام Mk Cyber'}, box);
+  const defs = sv('defs', {}, svg);
+  const f = sv('filter', {id: 'glow', x: '-50%', y: '-50%', width: '200%', height: '200%'}, defs); sv('feGaussianBlur', {stdDeviation: '3', result: 'b'}, f); const mg = sv('feMerge', {}, f); sv('feMergeNode', {in: 'b'}, mg); sv('feMergeNode', {in: 'SourceGraphic'}, mg);
+  const rg = sv('radialGradient', {id: 'core', cx: '40%', cy: '35%'}, defs); sv('stop', {offset: '0%', 'stop-color': '#fff6dc'}, rg); sv('stop', {offset: '55%', 'stop-color': '#e3c27a'}, rg); sv('stop', {offset: '100%', 'stop-color': '#8a6a2a'}, rg);
+  sv('circle', {cx, cy, r: R2 * 0.98, fill: 'none', stroke: 'rgba(227,194,122,.08)', 'stroke-dasharray': '2 6'}, svg);
+  const lines = sv('g', {}, svg), nodes = sv('g', {}, svg), labels = sv('g', {}, svg);
+  const badge = (x, y, text, col, o) => {
+    o = o || {}; const size = o.size || fs, padX = o.padX || 8, h = size * 1.9;
+    const g = sv('g', {}, labels);
+    const r = sv('rect', {rx: 6, fill: o.fill || 'rgba(17,13,22,.92)', stroke: col, 'stroke-opacity': o.so || .6, 'stroke-width': o.sw || 1}, g);
+    const tx = sv('text', {x, y, 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: o.color || col, 'font-size': size, 'font-weight': o.weight || 600}, g); tx.textContent = text;
+    let tw = 0; try { tw = tx.getComputedTextLength(); } catch (e) {} if (!tw) tw = String(text).length * size * .58;
+    const w = tw + padX * 2; let bx = x - w / 2; bx = Math.max(3, Math.min(bx, W - w - 3));
+    tx.setAttribute('x', bx + w / 2); r.setAttribute('x', bx); r.setAttribute('y', y - h / 2); r.setAttribute('width', w); r.setAttribute('height', h);
+    return g;
+  };
+  const D = DATA, c = called();
+  const up = D.expos.filter((e) => e.from && dayMs(e.to || e.from) >= today()).sort((a, b) => a.from.localeCompare(b.from));
+  const notCalled = D.restaurants.filter((r) => !(c[r[0]] || r[3] === 'اتصلت')).length, doneCalls = D.restaurants.length - notCalled;
+  const vd = vatDeadline(), vLeft = daysTo(vd.due);
+  const banks = D.bankNews.slice().sort((a, b) => b.date.localeCompare(a.date));
+  const short = (w) => /ساما|المركزي/.test(w) ? 'ساما' : w.split(' ').slice(0, 2).join(' ');
+  const shortD = (s) => { const p = s.split('-').map(Number); return p[2] + ' ' + MONTHS[p[1] - 1]; };
+  const GOLD = '#e3c27a', RED = '#ff5c70', GREEN = '#7fd8b0';
+  const doms = [
+    {t: 'معارض جدة', b: up.length + ' قادمة', go: 'expos', s: up.length && daysTo(dayMs(up[0].from)) <= 30 ? RED : GOLD,
+     leaves: up.slice(0, 2).map((e) => ({t: 'باقي ' + daysTo(dayMs(e.from)) + ' يوم', s: daysTo(dayMs(e.from)) <= 30 ? RED : GOLD}))},
+    {t: 'المطاعم', b: doneCalls + '/' + D.restaurants.length, go: 'rest', s: notCalled ? RED : GREEN,
+     leaves: [{t: 'لم أتصل ' + notCalled, s: notCalled ? RED : GREEN}, {t: 'اتصلت ' + doneCalls, s: GREEN}]},
+    {t: 'الضريبة', b: 'باقي ' + vLeft + ' يوم', go: 'co', s: vLeft <= 30 ? RED : GOLD,
+     leaves: [{t: 'الربع ' + ['الأول','الثاني','الثالث','الرابع'][vd.q - 1], s: GOLD}, {t: 'حاسبة 15%', s: GREEN}]},
+    {t: 'الأسهم', b: D.stocks.length + ' شركات', go: 'reports', s: GOLD,
+     leaves: D.stocks.slice(0, 2).map((s) => ({t: s.name.split(' ')[0] + ' ' + s.dps.toFixed(2), s: GREEN}))},
+    {t: 'تمويل البنوك', b: banks.filter((x) => x.kind === 'قرار').length + ' قرار', go: 'reports', s: GOLD,
+     leaves: banks.slice(0, 2).map((x) => ({t: short(x.who) + ' · ' + shortD(x.date), s: GOLD}))},
+    {t: 'المؤسسة', b: 'السجل والآيبان', go: 'co', s: GREEN,
+     leaves: [{t: 'المستندات ' + D.docs.length, s: GREEN}, {t: 'نسخ ومشاركة', s: GOLD}]}
+  ];
+  doms.forEach((d, i) => {
+    const a = -Math.PI / 2 + i * (2 * Math.PI / doms.length);
+    const x = cx + R1 * Math.cos(a), y = cy + R1 * Math.sin(a);
+    sv('line', {x1: cx, y1: cy, x2: x, y2: y, stroke: 'rgba(227,194,122,.35)', 'stroke-width': 1.2}, lines);
+    sv('line', {x1: cx, y1: cy, x2: x, y2: y, stroke: GOLD, 'stroke-width': 1.4, class: 'flow', opacity: .8}, lines);
+    const lv = mob ? d.leaves.slice(0, 1) : d.leaves, n = lv.length;
+    lv.forEach((l, j) => {
+      const la = a + (j - (n - 1) / 2) * (mob ? 1.2 : .6), lx = cx + R2 * Math.cos(la), ly = cy + R2 * Math.sin(la);
+      sv('line', {x1: x, y1: y, x2: lx, y2: ly, stroke: l.s, 'stroke-opacity': .55, 'stroke-width': 1}, lines);
+      sv('circle', {cx: lx, cy: ly, r: mob ? 3.5 : 4.5, fill: '#ffffff', filter: 'url(#glow)'}, nodes);
+      const lr = R2 + (mob ? 15 : 18);
+      badge(cx + lr * Math.cos(la), cy + lr * Math.sin(la), l.t, l.s, {size: fs - 1});
+    });
+    const g = sv('g', {class: 'dom'}, nodes);
+    sv('circle', {cx: x, cy: y, r: mob ? 14 : 18, fill: 'rgba(227,194,122,.15)', class: 'pulse'}, g);
+    sv('circle', {cx: x, cy: y, r: mob ? 8 : 10, fill: '#fff6dc', filter: 'url(#glow)'}, g);
+    g.addEventListener('click', () => go(d.go));
+    const lg = badge(x, y, d.t, d.s, {size: fs + 1, weight: 700, color: '#fff', fill: 'rgba(30,22,38,.97)', so: .95, sw: 1.4, padX: 10});
+    lg.style.cursor = 'pointer'; lg.addEventListener('click', () => go(d.go));
+    badge(x, y + (mob ? 23 : 28), d.b, d.s, {size: fs - 1});
+  });
+  sv('circle', {cx, cy, r: mob ? 46 : 62, fill: 'none', stroke: 'rgba(227,194,122,.35)', 'stroke-dasharray': '1 4', 'stroke-width': 6}, nodes);
+  sv('circle', {cx, cy, r: mob ? 38 : 52, fill: 'url(#core)', filter: 'url(#glow)'}, nodes);
+  ['Mk', 'Cyber'].forEach((s, i) => { const tx = sv('text', {x: cx, y: cy + (i - .5) * (mob ? 15 : 20) + (mob ? 5 : 7), 'text-anchor': 'middle', fill: '#2b2112', 'font-size': mob ? 14 : 19, 'font-weight': 800}, nodes); tx.textContent = s; });
+}
+window.addEventListener('resize', () => { clearTimeout(drawMap._t); drawMap._t = setTimeout(() => { if ($('#p-home').classList.contains('on')) drawMap(); }, 200); });
 
 // calculator
 let mode = 'ex';
@@ -295,7 +378,7 @@ document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('clic
 $('#amt').addEventListener('input', calc);
 
 // tabs
-function go(p){ document.querySelectorAll('.page').forEach((x) => x.classList.toggle('on', x.id === 'p-' + p)); document.querySelectorAll('nav.tabs button').forEach((b) => b.classList.toggle('on', b.dataset.go === p)); window.scrollTo(0,0); try { localStorage.setItem('mk-page', p); } catch (e) {} }
+function go(p){ document.querySelectorAll('.page').forEach((x) => x.classList.toggle('on', x.id === 'p-' + p)); document.querySelectorAll('nav.tabs button').forEach((b) => b.classList.toggle('on', b.dataset.go === p)); window.scrollTo(0,0); try { localStorage.setItem('mk-page', p); } catch (e) {} if (p === 'home') drawMap(); }
 $('#tabs').addEventListener('click', (e) => { const b = e.target.closest('button[data-go]'); if (b) go(b.dataset.go); });
 
 async function enter(pw, remember){
