@@ -349,7 +349,6 @@ function drawMap(){
   const up = D.expos.filter((e) => e.from && dayMs(e.to || e.from) >= today()).sort((a, b) => a.from.localeCompare(b.from));
   const notCalled = D.restaurants.filter((r) => !(c[r[0]] || r[3] === 'اتصلت')).length, doneCalls = D.restaurants.length - notCalled;
   const vd = vatDeadline(), vLeft = daysTo(vd.due);
-  const banks = D.bankNews.slice().sort((a, b) => b.date.localeCompare(a.date));
   const short = (w) => /ساما|المركزي/.test(w) ? 'ساما' : w.split(' ').slice(0, 2).join(' ');
   const shortD = (s) => { const p = s.split('-').map(Number); return p[2] + ' ' + MONTHS[p[1] - 1]; };
   const OK = '#f2f2f2', RED = '#e11d2e';
