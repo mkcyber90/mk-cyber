@@ -28,7 +28,7 @@ payload = json.loads(AESGCM(kdf(salt)).decrypt(iv, base64.b64decode(vault["ct"])
 
 new = json.load(open(sys.argv[1], encoding="utf-8"))
 old = payload["data"]
-for k in ("docs", "extraFiles", "company", "links"):
+for k in ("docs", "extraFiles", "company", "links", "legal"):
     if k not in new and k in old:
         new[k] = old[k]
 payload["data"] = new
