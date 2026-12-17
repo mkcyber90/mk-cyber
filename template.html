@@ -136,7 +136,6 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:8px 6px;b
 
  <section class="page" id="p-reports">
   <div class="grid">
-   <div class="card"><h2>قرارات تمويل البنوك</h2><div id="banks"></div></div>
    <div class="card"><h2>الأسهم السعودية · توزيعات كل ربع</h2><div id="stocks"></div><div class="note">معلومات للمتابعة وليست توصية شراء. تأكد من الفلتر الشرعي قبل أي قرار.</div></div>
    <div class="card"><h2>أخبار السوق</h2><div id="mnews"></div></div>
    <div class="card"><h2>العملات الرقمية تحت 10 دولار · بينانس</h2><div id="crypto"></div><div class="note">معلومات للمتابعة وليست توصية شراء. العملات الرقمية تقلّبها عالي وممكن تخسر جزء كبير من المبلغ. بينانس غير مرخصة من ساما أو هيئة السوق المالية. تأكد من الحكم الشرعي قبل أي قرار.</div></div>
@@ -240,7 +239,7 @@ function render(){
   const vd = vatDeadline(), vLeft = daysTo(vd.due), cd = crDue(), cLeft = daysTo(cd);
   // KPIs
   const kp = $('#kpis'); kp.replaceChildren();
-  [['معارض قادمة', upcoming.length], ['مطاعم ما اتصلت فيها', notCalled], ['أيام على الإقرار الضريبي', vLeft], ['قرارات تمويل مسجلة', D.bankNews.length]].forEach(([l,v]) => { const k = el('div','kpi'); k.append(el('div','l',l), el('div','v',String(v))); kp.append(k); });
+  [['معارض قادمة', upcoming.length], ['مطاعم ما اتصلت فيها', notCalled], ['أيام على الإقرار الضريبي', vLeft], ['عملات رقمية تحت 10$', (D.crypto || []).length]].forEach(([l,v]) => { const k = el('div','kpi'); k.append(el('div','l',l), el('div','v',String(v))); kp.append(k); });
   // deadlines
   const dl = $('#deadlines'); dl.replaceChildren();
   const qn = ['الأول','الثاني','الثالث','الرابع'][vd.q-1];
@@ -251,7 +250,7 @@ function render(){
   upcoming.slice(0,3).forEach((e) => he.append(item(e.name, fmtD(e.from) + ' · ' + e.venue, 'باقي ' + daysTo(dayMs(e.from)) + ' يوم', daysTo(dayMs(e.from)) <= 30 ? 'bad' : '', {href: e.url})));
   if (!upcoming.length) he.append(el('div','note','ما فيه معارض قادمة مسجلة.'));
   const hn = $('#h-news'); hn.replaceChildren();
-  [...D.bankNews.map((b) => ({date:b.date, text:b.text, url:b.url})), ...D.marketNews].sort((a,b) => b.date.localeCompare(a.date)).slice(0,4).forEach((n) => hn.append(item(n.text, fmtD(n.date), null, null, {href: n.url})));
+  [...D.marketNews].sort((a,b) => b.date.localeCompare(a.date)).slice(0,4).forEach((n) => hn.append(item(n.text, fmtD(n.date), null, null, {href: n.url})));
   // expos page
   const ex = $('#expos'); ex.replaceChildren();
   D.expos.slice().sort((a,b) => (a.from || '9').localeCompare(b.from || '9')).forEach((e) => {
@@ -277,8 +276,6 @@ function render(){
   };
   $('#rest-q').oninput = drawRest; drawRest();
   // reports
-  const bk = $('#banks'); bk.replaceChildren();
-  D.bankNews.slice().sort((a,b) => b.date.localeCompare(a.date)).forEach((b) => bk.append(item(b.text, b.who + ' · ' + fmtD(b.date), b.scope, b.kind === 'قرار' ? 'warn' : 'ok', {href: b.url})));
   const sk = $('#stocks'); sk.replaceChildren();
   D.stocks.forEach((s) => sk.append(item(s.name + ' · ' + s.code, s.sector + ' · ' + s.period + ' · صُرف ' + fmtD(s.paid) + (s.ytd != null ? '\nمجموع 2026: ' + s.ytd.toFixed(2) + ' ريال للسهم' : ''), s.dps.toFixed(2) + ' ر/سهم', 'ok', {href: s.url})));
   const mn = $('#mnews'); mn.replaceChildren();
@@ -363,8 +360,6 @@ function drawMap(){
      leaves: [{t: 'لم أتصل ' + notCalled, s: notCalled ? RED : OK}, {t: 'اتصلت ' + doneCalls, s: OK}]},
     {t: 'الضريبة', b: 'باقي ' + vLeft + ' يوم', go: 'co', s: vLeft <= 30 ? RED : OK,
      leaves: [{t: 'الربع ' + ['الأول','الثاني','الثالث','الرابع'][vd.q - 1], s: OK}, {t: 'حاسبة 15%', s: OK}]},
-    {t: 'تمويل البنوك', b: banks.filter((x) => x.kind === 'قرار').length + ' قرار', go: 'reports', s: OK,
-     leaves: banks.slice(0, 3).map((x) => ({t: short(x.who) + ' · ' + shortD(x.date), s: OK}))},
     {t: 'الأسهم', b: D.stocks.length + ' شركات', go: 'reports', s: OK,
      leaves: D.stocks.slice(0, 3).map((s) => ({t: s.name.split(' ')[0] + ' ' + s.dps.toFixed(2), s: OK}))},
     {t: 'العملات الرقمية', b: (D.crypto || []).length + ' عملات', go: 'reports', s: OK,
