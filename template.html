@@ -8,78 +8,80 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mk Cyber">
-<meta name="theme-color" content="#0a080e">
+<meta name="theme-color" content="#0a0a0b">
 <title>Mk Cyber</title>
 <link rel="apple-touch-icon" href="__ICON__">
 <link rel="icon" href="__ICON__">
 <style>
-:root{--gold:#e3c27a;--gold2:#e9cf93;--txt:#f5efe3;--mut:#b3a68c;--bad:#ff5c70;--ok:#7fd8b0;--warn:#ffb86b;--card:rgba(21,17,28,.78);--line:rgba(227,194,122,.16)}
+:root{--gold:#e11d2e;--gold2:#ff3b4b;--txt:#f2f2f2;--mut:#a1a1aa;--bad:#e11d2e;--ok:#f2f2f2;--warn:#ff3b4b;--card:#141415;--line:rgba(225,29,46,.22)}
 *{box-sizing:border-box}
-html,body{margin:0;background:#0a080e;color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI","Noto Sans Arabic",Tahoma,sans-serif;-webkit-text-size-adjust:100%}
-body{min-height:100vh;background:radial-gradient(120% 70% at 50% 0%,#231a2e 0%,#14101b 45%,#0a080e 100%) fixed}
+html,body{margin:0;background:#0a0a0b;color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI","Noto Sans Arabic",Tahoma,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100vh;background:radial-gradient(120% 70% at 50% 0%,#2a1013 0%,#121213 45%,#0a0a0b 100%) fixed}
 a{color:var(--gold2)}
 button{font-family:inherit}
 .hidden{display:none!important}
 /* lock */
 #lock{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
 .lockbox{width:100%;max-width:360px;text-align:center}
-.logo{width:96px;height:96px;border-radius:50%;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 40% 35%,#fff6dc,#e3c27a 55%,#8a6a2a);box-shadow:0 0 40px rgba(227,194,122,.45);color:#2b2112;font-weight:800;font-size:22px;line-height:1.05;direction:ltr}
-.lockbox h1{margin:0 0 4px;font-size:26px;color:var(--gold2);direction:ltr}
-.lockbox p{margin:0 0 22px;color:var(--mut);font-size:14px}
-.inp{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--txt);font-size:17px;text-align:center;direction:ltr;outline:none}
+.logo{width:96px;height:96px;border-radius:50%;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#3a3a3c,#151516 55%,#050505);border:3px solid #fff;outline:2px dashed #e11d2e;outline-offset:5px;box-shadow:0 0 40px rgba(225,29,46,.45);color:#fff;font-weight:800;font-size:26px;line-height:1.05;direction:ltr}
+.lockbox h1{margin:0 0 4px;font-size:30px;color:var(--gold2);direction:ltr}
+.lockbox p{margin:0 0 22px;color:var(--mut);font-size:16px}
+.inp{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--txt);font-size:19px;text-align:center;direction:ltr;outline:none}
 .inp:focus{border-color:var(--gold)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;border:1px solid rgba(227,194,122,.45);background:rgba(227,194,122,.1);color:var(--gold2);border-radius:12px;padding:8px 14px;font-size:14px;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;border:1px solid rgba(225,29,46,.45);background:rgba(225,29,46,.1);color:var(--gold2);border-radius:12px;padding:8px 14px;font-size:16px;text-decoration:none}
 .btn:active{transform:scale(.97)}
-.btn.big{width:100%;padding:14px;font-size:17px;margin-top:12px;background:linear-gradient(180deg,#e9cf93,#c9a227);color:#1a1206;border:0;font-weight:700}
+.btn.big{width:100%;padding:14px;font-size:19px;margin-top:12px;background:linear-gradient(180deg,#ff3b4b,#c8101f);color:#fff;border:0;font-weight:700}
 .btn.green{border-color:rgba(127,216,176,.5);color:var(--ok);background:rgba(127,216,176,.08)}
 .btn.done{border-color:var(--ok);color:var(--ok)}
-.rem{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;color:var(--mut);font-size:13px}
-.err{color:var(--bad);font-size:14px;min-height:20px;margin-top:10px}
+.rem{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;color:var(--mut);font-size:15px}
+.err{color:var(--bad);font-size:16px;min-height:20px;margin-top:10px}
 /* app */
-#app{padding:16px 14px calc(96px + env(safe-area-inset-bottom));max-width:1100px;margin:0 auto}
+#app{padding:16px 14px calc(104px + env(safe-area-inset-bottom));max-width:1640px;margin:0 auto}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:calc(env(safe-area-inset-top) + 4px) 2px 14px}
 .brand{display:flex;align-items:center;gap:10px}
-.mini{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 40% 35%,#fff6dc,#e3c27a 55%,#8a6a2a);color:#2b2112;font-weight:800;font-size:10px;line-height:1;direction:ltr;text-align:center}
-.brand h1{margin:0;font-size:22px;color:var(--gold2);direction:ltr}
-.brand small{display:block;color:var(--mut);font-size:12px}
+.mini{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#3a3a3c,#151516 55%,#050505);border:2px solid #fff;box-shadow:0 0 0 2px #e11d2e;color:#fff;font-weight:800;font-size:10px;line-height:1;direction:ltr;text-align:center}
+.brand h1{margin:0;font-size:26px;color:var(--gold);direction:ltr}
+.brand small{display:block;color:var(--mut);font-size:14px}
 .page{display:none}.page.on{display:block}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.grid{columns:340px;column-gap:12px}.grid>.card{break-inside:avoid;-webkit-column-break-inside:avoid}
+.home-top{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:12px;align-items:start}.home-top .side{min-width:0}.home-top .mapcard{min-width:0}
+@media (max-width:900px){.home-top{grid-template-columns:minmax(0,1fr)}}
 .card{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px;margin-bottom:12px}
-.card h2{margin:0 0 10px;font-size:13px;color:var(--mut);font-weight:600;letter-spacing:.3px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card h2{margin:0 0 10px;font-size:15px;color:var(--mut);font-weight:600;letter-spacing:.3px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.kpi{border:1px solid var(--line);border-radius:14px;padding:12px;background:rgba(227,194,122,.03)}
-.kpi .l{font-size:12px;color:var(--mut)}.kpi .v{font-size:26px;font-weight:800;margin-top:4px}
-.item{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid rgba(227,194,122,.1);border-radius:12px;padding:10px 12px;margin-top:8px;background:rgba(255,255,255,.02)}
-.item .t{font-size:15px;font-weight:600}.item .d{font-size:12px;color:var(--mut);margin-top:3px;line-height:1.55;white-space:pre-line}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:12px;background:rgba(225,29,46,.03)}
+.kpi .l{font-size:14px;color:var(--mut)}.kpi .v{font-size:30px;font-weight:800;margin-top:4px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid rgba(225,29,46,.1);border-radius:12px;padding:10px 12px;margin-top:8px;background:rgba(255,255,255,.02)}
+.item .t{font-size:17px;font-weight:600}.item .d{font-size:14px;color:var(--mut);margin-top:3px;line-height:1.55;white-space:pre-line}
 .item .mn{min-width:0}
-.tag{font-size:12px;font-weight:700;white-space:nowrap;padding:3px 9px;border-radius:8px;background:rgba(227,194,122,.1);color:var(--gold2)}
+.tag{font-size:14px;font-weight:700;white-space:nowrap;padding:3px 9px;border-radius:8px;background:rgba(225,29,46,.1);color:var(--gold2)}
 .tag.ok{background:rgba(127,216,176,.12);color:var(--ok)}.tag.bad{background:var(--bad);color:#fff}.tag.warn{background:rgba(255,184,107,.15);color:var(--warn)}
 .hot{border-color:rgba(255,92,112,.75);background:rgba(255,92,112,.12)}
 .hot .t{color:#ff8a98}
 .num{direction:ltr;text-align:right;font-variant-numeric:tabular-nums;letter-spacing:.4px}
 .row-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.search{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--txt);font-size:15px;outline:none;margin-bottom:4px}
+.search{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--txt);font-size:17px;outline:none;margin-bottom:4px}
 .tel{direction:ltr;font-variant-numeric:tabular-nums}
-.note{font-size:12px;color:var(--mut);margin-top:10px;line-height:1.6}
-.calc label{display:block;font-size:13px;color:var(--mut);margin:10px 0 6px}
+.note{font-size:14px;color:var(--mut);margin-top:10px;line-height:1.6}
+.calc label{display:block;font-size:15px;color:var(--mut);margin:10px 0 6px}
 .calc .res{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
 .seg{display:flex;gap:6px;margin-top:8px}.seg button{flex:1}
-.seg button.on{background:linear-gradient(180deg,#e9cf93,#c9a227);color:#1a1206;border:0;font-weight:700}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(12,10,16,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(227,194,122,.22)}
-nav.tabs button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;border-radius:12px;color:var(--mut);font-size:11px;text-align:center}
-nav.tabs .i{font-size:21px;line-height:1;filter:grayscale(.6);opacity:.8}
-nav.tabs button.on{color:var(--gold2);background:rgba(227,194,122,.1)}nav.tabs button.on .i{filter:none;opacity:1}
-.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1d1726;border:1px solid var(--gold);color:var(--gold2);padding:10px 16px;border-radius:12px;font-size:14px;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none}
+.seg button.on{background:linear-gradient(180deg,#ff3b4b,#c8101f);color:#fff;border:0;font-weight:700}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(12,10,16,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(225,29,46,.22)}
+nav.tabs button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;border-radius:12px;color:var(--mut);font-size:13px;text-align:center}
+nav.tabs .i{font-size:23px;line-height:1;filter:grayscale(.6);opacity:.8}
+nav.tabs button.on{color:var(--gold2);background:rgba(225,29,46,.1)}nav.tabs button.on .i{filter:none;opacity:1}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#141415;border:1px solid var(--gold);color:var(--gold2);padding:10px 16px;border-radius:12px;font-size:16px;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
-.mapcard{padding:10px;background:radial-gradient(70% 60% at 50% 50%,rgba(227,194,122,.13),rgba(10,8,14,0) 70%),var(--card)}
+.mapcard{padding:10px;background:radial-gradient(70% 60% at 50% 40%,#2a1013 0%,#121213 55%,#0a0a0b 100%)}
 #map{width:100%}#map svg{display:block;width:100%;height:auto}
 #map .dom{cursor:pointer}
-@keyframes flow{to{stroke-dashoffset:-24}}.flow{stroke-dasharray:4 8;animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-36}}.flow{stroke-dasharray:9 9;animation:flow 1s linear infinite}
 @keyframes pulse{0%,100%{opacity:.35}50%{opacity:.9}}.pulse{animation:pulse 3s ease-in-out infinite}
-.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;font-size:12px;color:var(--mut);padding:6px 0 2px}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;font-size:14px;color:var(--mut);padding:6px 0 2px}
 .legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:6px;vertical-align:middle}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px 6px;border-bottom:1px solid rgba(227,194,122,.1);text-align:right}th{color:var(--mut);font-weight:600}
-.why{margin:0;padding:0 18px 0 0;font-size:13px;line-height:1.8;opacity:.9}.why b{opacity:1}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:8px 6px;border-bottom:1px solid rgba(225,29,46,.1);text-align:right}th{color:var(--mut);font-weight:600}
+.why{margin:0;padding:0 18px 0 0;font-size:15px;line-height:1.8;opacity:.9}.why b{opacity:1}
 </style>
 </head>
 <body>
@@ -104,12 +106,17 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px 6px;b
  </div>
 
  <section class="page on" id="p-home">
-  <div class="card mapcard"><h2>لوحة التشغيل · خريطة النظام</h2><div id="map"></div>
-   <div class="legend"><span><i style="background:#fff"></i>الأقسام</span><span><i style="background:#e3c27a"></i>تفاصيل</span><span><i style="background:#ff5c70"></i>يحتاج انتباه</span><span><i style="background:#7fd8b0"></i>تمام</span></div>
+  <div class="home-top">
+   <div class="side">
+    <div class="card"><h2>الحالة</h2><div class="kpis" id="kpis"></div></div>
+    <div class="card"><h2>بيانات المؤسسة</h2><div id="h-co"></div></div>
+   </div>
+   <div class="card mapcard"><h2>لوحة التشغيل · خريطة النظام</h2><div id="map"></div>
+   <div class="legend"><span><i style="background:#fff"></i>الأقسام</span><span><i style="background:#e11d2e"></i>يحتاج انتباه</span><span><i style="background:#f2f2f2"></i>تمام</span></div>
   </div>
-  <div class="card"><h2>الحالة</h2><div class="kpis" id="kpis"></div></div>
-  <div class="card"><h2>مواعيد مهمة</h2><div id="deadlines"></div></div>
+  </div>
   <div class="grid">
+   <div class="card"><h2>مواعيد مهمة</h2><div id="deadlines"></div></div>
    <div class="card"><h2>أقرب المعارض</h2><div id="h-expos"></div></div>
    <div class="card"><h2>آخر الأخبار</h2><div id="h-news"></div></div>
   </div>
@@ -292,7 +299,8 @@ function render(){
   (D.goldNews || []).slice().sort((a,b) => b.date.localeCompare(a.date)).forEach((n) => gn.append(item(n.text, fmtD(n.date), null, null, {href: n.url})));
   // company
   const co = $('#co'); co.replaceChildren();
-  const cRow = (label, value, canCopy) => { const it = el('div','item'); const m = el('div','mn'); m.append(el('div','d',label), el('div','t' + (/^[\d+\s]+$/.test(value) ? ' num' : ''),value)); it.append(m); if (canCopy) { const b = el('button','btn','نسخ'); b.type='button'; b.onclick = () => copy(value, b); it.append(b); } co.append(it); };
+  const hco = $('#h-co'); if (hco) hco.replaceChildren();
+  const cRow = (label, value, canCopy) => { for (const tg of [co, hco]) { if (!tg) continue; const it = el('div','item'); const m = el('div','mn'); m.append(el('div','d',label), el('div','t' + (/^[\d+\s]+$/.test(value) ? ' num' : ''),value)); it.append(m); if (canCopy) { const b = el('button','btn','نسخ'); b.type='button'; b.onclick = () => copy(value, b); it.append(b); } tg.append(it); } };
   cRow('اسم المؤسسة', D.company.name, true);
   cRow('رقم السجل التجاري', D.company.cr, true);
   cRow('الرقم الضريبي', D.company.vat, true);
@@ -323,23 +331,22 @@ const SVGNS = 'http://www.w3.org/2000/svg';
 const sv = (tag, attrs, parent) => { const e = document.createElementNS(SVGNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.append(e); return e; };
 function drawMap(){
   const box = $('#map'); if (!box || !DATA) return; box.replaceChildren();
-  const W = Math.max(box.clientWidth || 360, 300), mob = W < 560, S = mob ? W : Math.min(W, 820);
-  const fs = mob ? 10 : 12, R1 = S * (mob ? 0.25 : 0.23), R2 = S * (mob ? 0.44 : 0.42), H = Math.round(2 * R2 + (mob ? 80 : 90)), cx = W / 2, cy = H / 2;
-  const svg = sv('svg', {viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'خريطة نظام Mk Cyber'}, box);
+  const W = Math.max(box.clientWidth || 360, 300), mob = W < 600;
+  const fs = mob ? 12 : 16;
+  const svg = sv('svg', {viewBox: '0 0 ' + W + ' 10', width: W, role: 'img', 'aria-label': 'خريطة نظام Mk Cyber'}, box);
   const defs = sv('defs', {}, svg);
-  const f = sv('filter', {id: 'glow', x: '-50%', y: '-50%', width: '200%', height: '200%'}, defs); sv('feGaussianBlur', {stdDeviation: '3', result: 'b'}, f); const mg = sv('feMerge', {}, f); sv('feMergeNode', {in: 'b'}, mg); sv('feMergeNode', {in: 'SourceGraphic'}, mg);
-  const rg = sv('radialGradient', {id: 'core', cx: '40%', cy: '35%'}, defs); sv('stop', {offset: '0%', 'stop-color': '#fff6dc'}, rg); sv('stop', {offset: '55%', 'stop-color': '#e3c27a'}, rg); sv('stop', {offset: '100%', 'stop-color': '#8a6a2a'}, rg);
-  sv('circle', {cx, cy, r: R2 * 0.98, fill: 'none', stroke: 'rgba(227,194,122,.08)', 'stroke-dasharray': '2 6'}, svg);
-  const lines = sv('g', {}, svg), nodes = sv('g', {}, svg), labels = sv('g', {}, svg);
-  const badge = (x, y, text, col, o) => {
-    o = o || {}; const size = o.size || fs, padX = o.padX || 8, h = size * 1.9;
-    const g = sv('g', {}, labels);
-    const r = sv('rect', {rx: 6, fill: o.fill || 'rgba(17,13,22,.92)', stroke: col, 'stroke-opacity': o.so || .6, 'stroke-width': o.sw || 1}, g);
-    const tx = sv('text', {x, y, 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: o.color || col, 'font-size': size, 'font-weight': o.weight || 600}, g); tx.textContent = text;
-    let tw = 0; try { tw = tx.getComputedTextLength(); } catch (e) {} tw = Math.max(tw * 1.04, String(text).length * size * .5);
-    const w = tw + padX * 2 + 2; let bx = x - w / 2; bx = Math.max(3, Math.min(bx, W - w - 3));
-    tx.setAttribute('x', bx + w / 2); r.setAttribute('x', bx); r.setAttribute('y', y - h / 2); r.setAttribute('width', w); r.setAttribute('height', h);
-    return g;
+  const f = sv('filter', {id: 'glow', x: '-80%', y: '-80%', width: '260%', height: '260%'}, defs); sv('feGaussianBlur', {stdDeviation: mob ? 3 : 4.5, result: 'b'}, f); const mg = sv('feMerge', {}, f); sv('feMergeNode', {in: 'b'}, mg); sv('feMergeNode', {in: 'SourceGraphic'}, mg);
+  const emb = sv('radialGradient', {id: 'emb', cx: '35%', cy: '30%', r: '80%'}, defs); [['0%','#3a3a3c'],['55%','#151516'],['100%','#050505']].forEach(([o,c]) => sv('stop', {offset: o, 'stop-color': c}, emb));
+  const halo = sv('radialGradient', {id: 'halo'}, defs); sv('stop', {offset: '0%', 'stop-color': 'rgba(225,29,46,0.45)'}, halo); sv('stop', {offset: '100%', 'stop-color': 'rgba(225,29,46,0)'}, halo);
+  const meas = sv('text', {'font-size': 10, opacity: 0}, svg);
+  const measure = (t, size, w) => { meas.setAttribute('font-size', size); meas.setAttribute('font-weight', w || 600); meas.textContent = t; let x = 0; try { x = meas.getComputedTextLength(); } catch (e) {} return Math.max(x * 1.04, String(t).length * size * 0.5); };
+  const box2 = (g, x, y, text, col, o) => {
+    o = o || {}; const size = o.size || (fs - 1), padX = o.padX || 10, h = o.h || size * 2.2;
+    let tx = String(text), s2 = size, w = measure(tx, s2, o.weight) + padX * 2;
+    while (o.maxW && w > o.maxW && s2 > size - 3) { s2 -= 0.5; w = measure(tx, s2, o.weight) + padX * 2; }
+    if (o.maxW && w > o.maxW) { while (tx.length > 3 && measure(tx + '…', s2, o.weight) + padX * 2 > o.maxW) tx = tx.slice(0, -1); tx += '…'; w = Math.min(o.maxW, measure(tx, s2, o.weight) + padX * 2); }
+    sv('rect', {x: x - w / 2, y: y - h / 2, width: w, height: h, rx: o.rx || 7, fill: o.fill || 'rgba(14,14,15,0.92)', stroke: col, 'stroke-opacity': o.so || 0.6, 'stroke-width': o.sw || 1.2}, g);
+    const t = sv('text', {x, y, 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: o.color || col, 'font-size': s2, 'font-weight': o.weight || 600}, g); t.textContent = tx;
   };
   const D = DATA, c = called();
   const up = D.expos.filter((e) => e.from && dayMs(e.to || e.from) >= today()).sort((a, b) => a.from.localeCompare(b.from));
@@ -348,49 +355,92 @@ function drawMap(){
   const banks = D.bankNews.slice().sort((a, b) => b.date.localeCompare(a.date));
   const short = (w) => /ساما|المركزي/.test(w) ? 'ساما' : w.split(' ').slice(0, 2).join(' ');
   const shortD = (s) => { const p = s.split('-').map(Number); return p[2] + ' ' + MONTHS[p[1] - 1]; };
-  const GOLD = '#e3c27a', RED = '#ff5c70', GREEN = '#7fd8b0';
+  const OK = '#f2f2f2', RED = '#e11d2e';
   const doms = [
-    {t: 'معارض جدة', b: up.length + ' قادمة', go: 'expos', s: up.length && daysTo(dayMs(up[0].from)) <= 30 ? RED : GOLD,
-     leaves: up.slice(0, 3).map((e) => ({t: 'باقي ' + daysTo(dayMs(e.from)) + ' يوم', s: daysTo(dayMs(e.from)) <= 30 ? RED : GOLD}))},
-    {t: 'المطاعم', b: doneCalls + '/' + D.restaurants.length, go: 'rest', s: notCalled ? RED : GREEN,
-     leaves: [{t: 'لم أتصل ' + notCalled, s: notCalled ? RED : GREEN}, {t: 'اتصلت ' + doneCalls, s: GREEN}]},
-    {t: 'الضريبة', b: 'باقي ' + vLeft + ' يوم', go: 'co', s: vLeft <= 30 ? RED : GOLD,
-     leaves: [{t: 'الربع ' + ['الأول','الثاني','الثالث','الرابع'][vd.q - 1], s: GOLD}, {t: 'حاسبة 15%', s: GREEN}]},
-    {t: 'الأسهم', b: D.stocks.length + ' شركات', go: 'reports', s: GOLD,
-     leaves: D.stocks.slice(0, 3).map((s) => ({t: s.name.split(' ')[0] + ' ' + s.dps.toFixed(2), s: GREEN}))},
-    {t: 'الذهب', b: D.gold ? '$' + Math.round(D.gold.oz).toLocaleString('en-US') : '—', go: 'reports', s: D.gold && D.gold.chg < 0 ? RED : GOLD,
-     leaves: D.gold ? [{t: 'عيار 21 · ' + Math.round(D.gold.k21) + ' ر', s: GOLD}, {t: 'عيار 24 · ' + Math.round(D.gold.k24) + ' ر', s: GOLD}] : []},
-    {t: 'الكريبتو', b: (D.crypto || []).length + ' عملات', go: 'reports', s: GOLD,
-     leaves: (D.crypto || []).slice(0, 3).map((c) => ({t: c.code + ' $' + (c.price == null ? '—' : c.price < 0.1 ? c.price.toFixed(3) : c.price.toFixed(2)), s: GREEN}))},
-    {t: 'تمويل البنوك', b: banks.filter((x) => x.kind === 'قرار').length + ' قرار', go: 'reports', s: GOLD,
-     leaves: banks.slice(0, 3).map((x) => ({t: short(x.who) + ' · ' + shortD(x.date), s: GOLD}))},
-    {t: 'المؤسسة', b: 'السجل والآيبان', go: 'co', s: GREEN,
-     leaves: [{t: 'المستندات ' + D.docs.length, s: GREEN}, {t: 'نسخ ومشاركة', s: GOLD}]}
+    {t: 'معارض جدة', b: up.length + ' قادمة', go: 'expos', s: up.length && daysTo(dayMs(up[0].from)) <= 30 ? RED : OK,
+     leaves: up.slice(0, 3).map((e) => ({t: 'باقي ' + daysTo(dayMs(e.from)) + ' يوم', s: daysTo(dayMs(e.from)) <= 30 ? RED : OK}))},
+    {t: 'المطاعم', b: doneCalls + '/' + D.restaurants.length, go: 'rest', s: notCalled ? RED : OK,
+     leaves: [{t: 'لم أتصل ' + notCalled, s: notCalled ? RED : OK}, {t: 'اتصلت ' + doneCalls, s: OK}]},
+    {t: 'الضريبة', b: 'باقي ' + vLeft + ' يوم', go: 'co', s: vLeft <= 30 ? RED : OK,
+     leaves: [{t: 'الربع ' + ['الأول','الثاني','الثالث','الرابع'][vd.q - 1], s: OK}, {t: 'حاسبة 15%', s: OK}]},
+    {t: 'تمويل البنوك', b: banks.filter((x) => x.kind === 'قرار').length + ' قرار', go: 'reports', s: OK,
+     leaves: banks.slice(0, 3).map((x) => ({t: short(x.who) + ' · ' + shortD(x.date), s: OK}))},
+    {t: 'الأسهم', b: D.stocks.length + ' شركات', go: 'reports', s: OK,
+     leaves: D.stocks.slice(0, 3).map((s) => ({t: s.name.split(' ')[0] + ' ' + s.dps.toFixed(2), s: OK}))},
+    {t: 'العملات الرقمية', b: (D.crypto || []).length + ' عملات', go: 'reports', s: OK,
+     leaves: (D.crypto || []).slice(0, 3).map((x) => ({t: x.code + ' $' + (x.price == null ? '—' : x.price < 0.1 ? x.price.toFixed(3) : x.price.toFixed(2)), s: OK}))},
+    {t: 'الذهب', b: D.gold ? '$' + Math.round(D.gold.oz).toLocaleString('en-US') : '—', go: 'reports', s: D.gold && D.gold.chg < 0 ? RED : OK,
+     leaves: D.gold ? [{t: 'عيار 21 · ' + Math.round(D.gold.k21) + ' ر', s: OK}, {t: 'عيار 24 · ' + Math.round(D.gold.k24) + ' ر', s: OK}] : []},
+    {t: 'المؤسسة', b: 'السجل والآيبان', go: 'co', s: OK,
+     leaves: [{t: 'المستندات ' + D.docs.length, s: OK}, {t: 'نسخ ومشاركة', s: OK}]}
   ];
-  doms.forEach((d, i) => {
-    const a = -Math.PI / 2 + i * (2 * Math.PI / doms.length);
-    const x = cx + R1 * Math.cos(a), y = cy + R1 * Math.sin(a);
-    sv('line', {x1: cx, y1: cy, x2: x, y2: y, stroke: 'rgba(227,194,122,.35)', 'stroke-width': 1.2}, lines);
-    sv('line', {x1: cx, y1: cy, x2: x, y2: y, stroke: GOLD, 'stroke-width': 1.4, class: 'flow', opacity: .8}, lines);
-    const lv = d.leaves, n = lv.length;
-    lv.forEach((l, j) => {
-      const la = a + (j - (n - 1) / 2) * (mob ? .3 : (n > 2 ? .34 : .5)), lx = cx + R2 * Math.cos(la), ly = cy + R2 * Math.sin(la);
-      sv('line', {x1: x, y1: y, x2: lx, y2: ly, stroke: l.s, 'stroke-opacity': .55, 'stroke-width': 1}, lines);
-      sv('circle', {cx: lx, cy: ly, r: mob ? 3.5 : 4.5, fill: '#ffffff', filter: 'url(#glow)'}, nodes);
-      if (!mob) { const lr = R2 + 18; badge(cx + lr * Math.cos(la), cy + lr * Math.sin(la), l.t, l.s, {size: fs - 1}); }
+  const n = doms.length, minCol = mob ? 124 : 168;
+  const fitRow = Math.max(2, Math.min(n, Math.floor((W - 16) / minCol)));
+  const perRow = Math.ceil(n / Math.ceil(n / fitRow));
+  const rows = []; for (let i = 0; i < n; i += perRow) rows.push(doms.slice(i, i + perRow));
+  const rc = mob ? 38 : 48, verseH = mob ? 62 : 84, rootY = verseH + rc + (mob ? 8 : 10);
+  const nameH = (fs + 1) * 2.3, cntH = (fs - 1) * 2.2, leafH = (fs - 1) * 2.2, leafGap = mob ? 8 : 10, rowGapTop = mob ? 46 : 56;
+  let y = rootY + rc + (mob ? 64 : 84); const trunkTop = rootY + rc; const rowInfo = [];
+  for (const row of rows) {
+    const maxL = Math.max(...row.map((d) => d.leaves.length), 0), busY = y;
+    const nameY = busY + rowGapTop * 0.55 + nameH / 2, cntY = nameY + nameH / 2 + 6 + cntH / 2, leaf0 = cntY + cntH / 2 + 18 + leafH / 2;
+    const bottom = leaf0 + (maxL ? (maxL - 1) * (leafH + leafGap) + leafH / 2 : -leafH / 2) + 10;
+    const colW = (W - 16) / row.length;
+    row.forEach((d, j) => Object.assign(d, {x: W - 8 - colW * (j + 0.5), y: nameY, cntY, leaf0, colW, busY}));
+    rowInfo.push({row, busY}); y = bottom + (mob ? 26 : 34);
+  }
+  const H = Math.round(y), cx = W / 2, cy = rootY;
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('height', H);
+  sv('circle', {cx, cy, r: rc * 3.2, fill: 'url(#halo)', opacity: 0.35}, svg);
+  const vfs = Math.max(16, Math.min(mob ? 21 : 30, (W - 24) / 17));
+  const v1 = sv('text', {x: cx, y: verseH * 0.38, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-family': "'Amiri','Noto Naskh Arabic','Geeza Pro','Traditional Arabic',serif", 'font-size': vfs, 'font-weight': 700, fill: '#fff', opacity: 0.92}, svg); v1.textContent = '﴿ رَبِّ إِنِّي لِمَا أَنزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ ﴾';
+  const v2 = sv('text', {x: cx, y: verseH * 0.38 + vfs * 1.2, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': Math.max(10, Math.round(vfs * 0.4)), 'letter-spacing': 1, fill: RED}, svg); v2.textContent = 'سورة القصص · 24';
+  const L = sv('g', {fill: 'none'}, svg);
+  const firstBus = rowInfo[0].busY, lastBus = rowInfo[rowInfo.length - 1].busY, railX = 8;
+  const pair = (attrs, wW, wR, tag) => { sv(tag || 'line', Object.assign({stroke: '#fff', 'stroke-width': wW}, attrs), L); sv(tag || 'line', Object.assign({stroke: RED, 'stroke-width': wR, class: 'flow'}, attrs), L); };
+  pair({x1: cx, y1: trunkTop, x2: cx, y2: firstBus}, mob ? 6 : 8, mob ? 3 : 4);
+  if (rowInfo.length > 1) pair({x1: railX, y1: firstBus, x2: railX, y2: lastBus}, mob ? 3.5 : 4.5, mob ? 1.8 : 2.2);
+  for (const ri of rowInfo) {
+    const xs = ri.row.map((d) => d.x);
+    pair({x1: rowInfo.length > 1 ? railX : Math.min(cx, ...xs), y1: ri.busY, x2: Math.max(cx, ...xs), y2: ri.busY}, mob ? 3.5 : 4.5, mob ? 1.6 : 2);
+    for (const d of ri.row) {
+      const top = d.y - nameH / 2;
+      sv('line', {x1: d.x, y1: ri.busY, x2: d.x, y2: top - 1, stroke: d.s, 'stroke-width': mob ? 3.5 : 4.5}, L);
+      sv('line', {x1: d.x, y1: ri.busY, x2: d.x, y2: top - 1, stroke: RED, 'stroke-width': mob ? 1.6 : 2, class: 'flow'}, L);
+      const aw = mob ? 7 : 9, ah = mob ? 9 : 11;
+      sv('path', {d: 'M' + (d.x - aw) + ',' + (top - ah - 1) + ' L' + d.x + ',' + (top - 1) + ' L' + (d.x + aw) + ',' + (top - ah - 1) + ' Z', fill: d.s, stroke: d.s, 'stroke-linejoin': 'round'}, L);
+      if (d.leaves.length) sv('line', {x1: d.x, y1: d.cntY + cntH / 2, x2: d.x, y2: d.leaf0 + (d.leaves.length - 1) * (leafH + leafGap) - leafH / 2, stroke: d.s, 'stroke-width': mob ? 2.2 : 2.6, opacity: 0.8}, L);
+      sv('circle', {cx: d.x, cy: ri.busY, r: mob ? 5 : 6.5, fill: '#fff', stroke: RED, 'stroke-width': 2}, svg);
+    }
+  }
+  sv('circle', {cx, cy: trunkTop + 2, r: mob ? 5 : 6.5, fill: '#fff', stroke: RED, 'stroke-width': 2}, svg);
+  if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    const FG = sv('g', {'pointer-events': 'none'}, svg);
+    doms.forEach((d, i) => {
+      const top = d.y - nameH / 2 - (mob ? 11 : 13);
+      let p = 'M' + cx + ',' + (trunkTop - 2) + ' L' + cx + ',' + firstBus;
+      p += d.busY === firstBus ? ' L' + d.x + ',' + firstBus : ' L' + railX + ',' + firstBus + ' L' + railX + ',' + d.busY + ' L' + d.x + ',' + d.busY;
+      p += ' L' + d.x + ',' + top;
+      const dur = d.busY === firstBus ? 2.4 : 3.6;
+      for (let k = 0; k < 2; k++) { const cc = sv('circle', {r: mob ? 5 : 6.5, fill: '#ff2d3d', stroke: '#fff', 'stroke-width': 2, filter: 'url(#glow)'}, FG); sv('animateMotion', {dur: dur + 's', repeatCount: 'indefinite', begin: (k * dur / 2 + (i % 5) * 0.12).toFixed(2) + 's', path: p}, cc); }
     });
-    if (mob && lv.length && Math.abs(Math.cos(a)) <= 0.8) { const lr = R2 + 17; badge(cx + lr * Math.cos(a), cy + lr * Math.sin(a), lv[0].t, lv[0].s, {size: fs - 1}); }
-    const g = sv('g', {class: 'dom'}, nodes);
-    sv('circle', {cx: x, cy: y, r: mob ? 14 : 18, fill: 'rgba(227,194,122,.15)', class: 'pulse'}, g);
-    sv('circle', {cx: x, cy: y, r: mob ? 8 : 10, fill: '#fff6dc', filter: 'url(#glow)'}, g);
-    g.addEventListener('click', () => go(d.go));
-    const lg = badge(x, y, d.t, d.s, {size: fs + 1, weight: 700, color: '#fff', fill: 'rgba(30,22,38,.97)', so: .95, sw: 1.4, padX: 10});
-    lg.style.cursor = 'pointer'; lg.addEventListener('click', () => go(d.go));
-    badge(x, y + (mob ? 23 : 28), d.b, d.s, {size: fs - 1});
-  });
-  sv('circle', {cx, cy, r: mob ? 46 : 62, fill: 'none', stroke: 'rgba(227,194,122,.35)', 'stroke-dasharray': '1 4', 'stroke-width': 6}, nodes);
-  sv('circle', {cx, cy, r: mob ? 38 : 52, fill: 'url(#core)', filter: 'url(#glow)'}, nodes);
-  ['Mk', 'Cyber'].forEach((s, i) => { const tx = sv('text', {x: cx, y: cy + (i - .5) * (mob ? 15 : 20) + (mob ? 5 : 7), 'text-anchor': 'middle', fill: '#2b2112', 'font-size': mob ? 14 : 19, 'font-weight': 800}, nodes); tx.textContent = s; });
+  }
+  for (const d of doms) {
+    const maxW = d.colW - (mob ? 6 : 12);
+    d.leaves.forEach((l, j) => box2(sv('g', {}, svg), d.x, d.leaf0 + j * (leafH + leafGap), l.t, l.s, {maxW, h: leafH}));
+    const g = sv('g', {class: 'dom'}, svg); g.addEventListener('click', () => go(d.go));
+    box2(g, d.x, d.y, d.t, d.s, {size: fs + 1, weight: 700, color: '#fff', fill: 'rgba(20,20,21,0.97)', so: 0.9, sw: d.s === RED ? 2 : 1.4, padX: 12, h: nameH, maxW, rx: 9});
+    box2(sv('g', {}, svg), d.x, d.cntY, d.b, d.s, {maxW, h: cntH});
+  }
+  const cg = sv('g', {}, svg);
+  const bw = Math.min(W - 40, mob ? 230 : 320), bh = rc * 2, bx0 = cx - bw / 2, by0 = cy - rc, o1 = mob ? 6 : 8, i1 = mob ? 5 : 7;
+  sv('rect', {x: bx0 - o1, y: by0 - o1, width: bw + 2 * o1, height: bh + 2 * o1, rx: mob ? 16 : 20, fill: 'none', stroke: RED, 'stroke-width': mob ? 1.5 : 2, 'stroke-dasharray': mob ? '16 6 3 6' : '26 8 4 8', opacity: 0.9}, cg);
+  sv('rect', {x: bx0, y: by0, width: bw, height: bh, rx: mob ? 12 : 16, fill: 'url(#emb)', stroke: '#fff', 'stroke-width': mob ? 2 : 2.5, filter: 'url(#glow)'}, cg);
+  sv('rect', {x: bx0 + i1, y: by0 + i1, width: bw - 2 * i1, height: bh - 2 * i1, rx: mob ? 9 : 12, fill: 'none', stroke: RED, 'stroke-width': 1, opacity: 0.85}, cg);
+  const t1 = sv('text', {x: cx, y: cy - (mob ? 8 : 10), 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: '#fff', 'font-size': mob ? 30 : 40, 'font-weight': 800, 'letter-spacing': mob ? 2 : 3, direction: 'ltr'}, cg); t1.textContent = 'Mk Cyber';
+  sv('line', {x1: cx - (mob ? 26 : 36), x2: cx + (mob ? 26 : 36), y1: cy + (mob ? 16 : 21), y2: cy + (mob ? 16 : 21), stroke: RED, 'stroke-width': 1.4}, cg);
+  const t2 = sv('text', {x: cx, y: cy + (mob ? 25 : 31), 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: RED, 'font-size': mob ? 8 : 10.5, 'font-weight': 700, 'letter-spacing': mob ? 3 : 4, direction: 'ltr'}, cg); t2.textContent = 'SYSTEM MAP';
+  meas.remove();
 }
 window.addEventListener('resize', () => { clearTimeout(drawMap._t); drawMap._t = setTimeout(() => { if ($('#p-home').classList.contains('on')) drawMap(); }, 200); });
 
