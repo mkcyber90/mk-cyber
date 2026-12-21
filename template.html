@@ -82,6 +82,9 @@ nav.tabs button.on{color:var(--gold2);background:rgba(225,29,46,.1)}nav.tabs but
 .legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:6px;vertical-align:middle}
 table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:8px 6px;border-bottom:1px solid rgba(225,29,46,.1);text-align:right}th{color:var(--mut);font-weight:600}
 .why{margin:0;padding:0 18px 0 0;font-size:15px;line-height:1.8;opacity:.9}.why b{opacity:1}
+.lawyer{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;border:1px solid rgba(225,29,46,.55);background:linear-gradient(135deg,rgba(225,29,46,.22),#141415 70%);box-shadow:0 0 18px rgba(225,29,46,.18)}
+.lw-i{width:56px;height:56px;flex:none;border-radius:14px;border:2px solid #fff;background:radial-gradient(circle at 35% 30%,#3a3a3c,#151516 55%,#050505);display:grid;place-items:center}
+.lw-t{flex:1;display:flex;flex-direction:column;gap:3px}.lw-t b{font-size:22px;color:#fff}.lw-t span{font-size:15px;color:#d4d4d8;line-height:1.6}.lw-go{font-size:26px;color:#e11d2e;font-weight:700}
 </style>
 </head>
 <body>
@@ -110,6 +113,11 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:8px 6px;b
    <div class="side">
     <div class="card"><h2>الحالة</h2><div class="kpis" id="kpis"></div></div>
     <div class="card"><h2>بيانات المؤسسة</h2><div id="h-co"></div></div>
+    <a class="card lawyer" href="https://claude.ai/artifact/QoHky4gjh62TKptb9BFXch" target="_blank" rel="noopener">
+     <span class="lw-i" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0L5 7zM19 7l-3 7a3 3 0 0 0 6 0l-3-7z"/><circle cx="12" cy="5" r="1.2" fill="#e11d2e" stroke="#e11d2e"/></svg></span>
+     <span class="lw-t"><b>اسأل المحامي</b><span>استشارة، أو عقد يكتبه لك، أو عقد يراجعه ويصلّحه. يفتح في Claude.</span></span>
+     <span class="lw-go">←</span>
+    </a>
    </div>
    <div class="card mapcard"><h2>لوحة التشغيل · خريطة النظام</h2><div id="map"></div>
    <div class="legend"><span><i style="background:#fff"></i>الأقسام</span><span><i style="background:#e11d2e"></i>يحتاج انتباه</span><span><i style="background:#f2f2f2"></i>تمام</span></div>
